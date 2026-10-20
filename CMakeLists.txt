@@ -1,11 +1,14 @@
 cmake_minimum_required(VERSION 3.12)
 
 #Pull in PICO SDK (must be before project)
-set(PICO_SDK_PATH "./../pico-sdk")
+if(NOT DEFINED PICO_SDK_PATH)
+  set(PICO_SDK_PATH $ENV{PICO_SDK_PATH})
+endif()
+
 include(pico_sdk_import.cmake)
 
 project(main C CXX ASM)
-set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD 17)
 set(CMAKE_CXX_STANDARD 17)
 
 set(PICO_EXAMPLES_PATH ${PROJECT_SOURCE_DIR})
